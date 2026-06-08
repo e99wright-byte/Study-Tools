@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASIA Impairment Scale (AIS) Master Tool</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .slide-up { animation: slideUp 0.5s ease-out forwards; }
+        .zoom-in { animation: zoomIn 0.3s ease-out forwards; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Hide elements by default for JS toggling */
+        .hidden-section { display: none; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 selection:bg-teal-200">
+
+    <!-- Header -->
+    <header class="bg-teal-700 text-white p-6 shadow-md">
+        <div class="max-w-5xl mx-auto flex items-center gap-4">
+            <i class="fas fa-brain text-4xl text-teal-200"></i>
+            <div>
+                <h1 class="text-2xl font-bold">ASIA Impairment Scale (AIS) Master</h1>
+                <p class="text-teal-100 text-sm">Interactive clinical tool for SCI classification</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto flex overflow-x-auto">
+            <button id="tab-learn" onclick="switchTab('learn')" class="tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 flex items-center justify-center gap-2 whitespace-nowrap border-teal-600 text-teal-700 bg-teal-50/50">
+                <i class="fas fa-layer-group"></i> Review Infographic
+            </button>
+            <button id="tab-classifier" onclick="switchTab('classifier')" class="tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 flex items-center justify-center gap-2 whitespace-nowrap border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50">
+                <i class="fas fa-wave-square"></i> Interactive Classifier
+            </button>
+            <button id="tab-quiz" onclick="switchTab('quiz')" class="tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 flex items-center justify-center gap-2 whitespace-nowrap border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50">
+                <i class="fas fa-question-circle"></i> Scenario Quiz
+            </button>
+        </div>
+    </nav>
+
+    <!-- Content Area -->
+    <main class="max-w-5xl mx-auto p-6">
+        
+        <!-- SECTION 1: LEARN -->
+        <div id="section-learn" class="space-y-8 fade-in">
+            <!-- Definitions Cards -->
+            <section>
+                <h2 class="text-xl font-bold text-slate-800 mb-4 border-b-2 border-slate-200 pb-2">1. Designation of Lesion Levels</h2>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 border-t-4 border-t-blue-500">
+                        <h3 class="font-bold text-blue-700 mb-2">Motor Level</h3>
+                        <p class="text-sm text-slate-600">The most caudal level of the spinal cord with normal motor function bilaterally.</p>
+                        <div class="mt-3 bg-blue-50 p-2 rounded text-xs text-blue-800">
+                            <strong>Rule:</strong> Lowest key muscle with grade ≥3 (provided the level immediately above is normal grade 5).
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 border-t-4 border-t-blue-500">
+                        <h3 class="font-bold text-blue-700 mb-2">Sensory Level</h3>
+                        <p class="text-sm text-slate-600">The most caudal level of the spinal cord with normal sensory function bilaterally.</p>
+                        <div class="mt-3 bg-blue-50 p-2 rounded text-xs text-blue-800">
+                            <strong>Rule:</strong> Lowest dermatome with normal sensation (score of 2/2 for both light touch & pin prick).
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 border-t-4 border-t-green-500">
+                        <h3 class="font-bold text-green-700 mb-2">Neurological Level (NLI)</h3>
+                        <p class="text-sm text-slate-600">The most caudal level with normal motor AND sensory function on <em>both</em> sides.</p>
+                        <div class="mt-3 bg-green-50 p-2 rounded text-xs text-green-800">
+                            <strong>Rule:</strong> It is the most cephalad (highest/worst) of the 4 individual motor and sensory levels.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AIS Grades Infographic -->
+            <section>
+                <h2 class="text-xl font-bold text-slate-800 mb-4 border-b-2 border-slate-200 pb-2">2. The AIS Impairment Scale Grades</h2>
+                <div class="space-y-3">
+                    <div class="flex bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-800 text-white flex flex-col justify-center items-center w-24 p-4 font-bold text-2xl">A</div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-lg text-slate-800">Complete</h4>
+                            <p class="text-sm text-slate-600 mt-1"><strong>NO</strong> motor or sensory function is preserved in the sacral segments S4-S5.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-indigo-600 text-white flex flex-col justify-center items-center w-24 p-4 font-bold text-2xl">B</div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-lg text-indigo-700">Sensory Incomplete</h4>
+                            <p class="text-sm text-slate-600 mt-1">Sensory (but not motor) function is preserved below NLI and <strong>includes S4-S5</strong>.</p>
+                            <p class="text-xs text-slate-500 mt-1 italic">AND no motor function is preserved more than 3 levels below the motor level.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-teal-600 text-white flex flex-col justify-center items-center w-24 p-4 font-bold text-2xl">C</div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-lg text-teal-700">Motor Incomplete (&lt; 50%)</h4>
+                            <p class="text-sm text-slate-600 mt-1">Motor function is preserved at S4-S5 OR meets criteria for B with some motor sparing.</p>
+                            <p class="text-sm text-slate-800 mt-2 bg-teal-50 p-2 rounded"><strong>KEY:</strong> <strong>Less than half (&lt;50%)</strong> of key muscles below NLI have a grade ≥ 3.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-emerald-500 text-white flex flex-col justify-center items-center w-24 p-4 font-bold text-2xl">D</div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-lg text-emerald-700">Motor Incomplete (≥ 50%)</h4>
+                            <p class="text-sm text-slate-600 mt-1">Motor incomplete status as defined above.</p>
+                            <p class="text-sm text-slate-800 mt-2 bg-emerald-50 p-2 rounded"><strong>KEY:</strong> <strong>At least half (≥50%)</strong> of key muscles below NLI have a grade ≥ 3.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-300 text-slate-700 flex flex-col justify-center items-center w-24 p-4 font-bold text-2xl">E</div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-lg text-slate-700">Normal</h4>
+                            <p class="text-sm text-slate-600 mt-1">Prior deficits resolved. Sensation and motor function graded as normal in all segments.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECTION 2: CLASSIFIER -->
+        <div id="section-classifier" class="hidden-section slide-up max-w-2xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-orange-500 p-6 text-white flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold">AIS Classification Algorithm</h2>
+                        <p class="text-orange-100 mt-1 text-sm">Step-by-step clinical decision tool</p>
+                    </div>
+                    <i class="fas fa-wave-square text-3xl text-orange-200"></i>
+                </div>
+
+                <div class="p-8">
+                    <!-- Active Question State -->
+                    <div id="classifier-question-container" class="space-y-6">
+                        <div class="flex items-center gap-3 text-orange-600 font-bold mb-4">
+                            <span id="classifier-step-indicator" class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center border-2 border-orange-500">1</span>
+                            <span>Question <span id="classifier-step-text">1</span> of 3</span>
+                        </div>
+                        
+                        <h3 id="classifier-question" class="text-xl text-slate-800 font-medium min-h-[4rem]">
+                            Is there ANY sensory or motor function preserved in the lowest sacral segments (S4-S5)?
+                        </h3>
+
+                        <p id="classifier-hint" class="text-sm text-slate-500 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            Hint: Check for Light Touch, Pin Prick, Deep Anal Pressure (DAP), or Voluntary Anal Contraction (VAC) in S4-S5.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-4 pt-4">
+                            <button onclick="handleClassifierAnswer('yes')" class="py-4 px-6 rounded-xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-slate-700 font-bold transition-all text-lg flex items-center justify-center gap-2">
+                                <i class="fas fa-check-circle text-emerald-500"></i> YES
+                            </button>
+                            <button onclick="handleClassifierAnswer('no')" class="py-4 px-6 rounded-xl border-2 border-slate-200 hover:border-red-500 hover:bg-red-50 text-slate-700 font-bold transition-all text-lg flex items-center justify-center gap-2">
+                                <i class="fas fa-exclamation-circle text-red-500"></i> NO
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Result State -->
+                    <div id="classifier-result-container" class="hidden-section text-center py-8">
+                        <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-orange-100 text-orange-600 mb-6">
+                            <span id="classifier-final-grade" class="text-5xl font-black">A</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">
+                            AIS Grade <span id="classifier-final-grade-text">A</span>
+                        </h3>
+                        <p id="classifier-final-desc" class="text-slate-600 mb-8 max-w-sm mx-auto">
+                            Complete Injury. No sensory or motor function in S4-S5.
+                        </p>
+                        <button onclick="resetClassifier()" class="bg-orange-500 hover:bg-orange-600 text-white py-3 px-8 rounded-full font-bold transition-colors inline-flex items-center gap-2">
+                            <i class="fas fa-sync-alt"></i> Start New Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: QUIZ -->
+        <div id="section-quiz" class="hidden-section slide-up max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-purple-700 p-6 text-white flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold">Clinical Scenarios</h2>
+                        <p class="text-purple-200 mt-1 text-sm">Test your classification knowledge</p>
+                    </div>
+                    <i class="fas fa-question-circle text-3xl text-purple-300"></i>
+                </div>
+
+                <div class="p-8">
+                    <!-- Active Quiz State -->
+                    <div id="quiz-active-container">
+                        <div class="flex justify-between items-center mb-6">
+                            <span id="quiz-progress" class="text-sm font-bold text-slate-400 uppercase tracking-wider">
+                                Scenario 1 of 4
+                            </span>
+                            <span id="quiz-score-display" class="text-sm font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full">
+                                Score: 0
+                            </span>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-xl mb-8">
+                            <p id="quiz-scenario" class="text-lg text-slate-800 font-medium leading-relaxed">
+                                Scenario text goes here...
+                            </p>
+                        </div>
+
+                        <div id="quiz-options" class="grid sm:grid-cols-2 gap-3 mb-8">
+                            <!-- Buttons injected via JS -->
+                        </div>
+
+                        <div id="quiz-explanation-container" class="hidden-section">
+                            <div id="quiz-explanation-box" class="p-4 rounded-xl border mb-6 bg-emerald-50 border-emerald-200">
+                                <h4 id="quiz-explanation-title" class="font-bold mb-1 text-emerald-800">Correct!</h4>
+                                <p id="quiz-explanation-text" class="text-sm text-slate-700">Explanation goes here...</p>
+                            </div>
+                            <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-4 rounded-xl font-bold transition-colors flex justify-center items-center gap-2">
+                                Next Scenario <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Complete State -->
+                    <div id="quiz-complete-container" class="hidden-section text-center py-10">
+                        <i class="fas fa-brain text-6xl text-purple-600 mb-6"></i>
+                        <h3 class="text-3xl font-bold text-slate-800 mb-2">Quiz Complete!</h3>
+                        <p class="text-lg text-slate-600 mb-6">You scored <span id="quiz-final-score">0</span> out of <span id="quiz-total-questions">4</span>.</p>
+                        
+                        <div class="max-w-xs mx-auto mb-8 h-4 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-purple-600 transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+
+                        <button onclick="resetQuiz()" class="bg-purple-100 hover:bg-purple-200 text-purple-800 py-3 px-8 rounded-full font-bold transition-colors inline-flex items-center gap-2">
+                            <i class="fas fa-sync-alt"></i> Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /* --- TAB NAVIGATION LOGIC --- */
+        function switchTab(tabId) {
+            // Hide all sections
+            document.getElementById('section-learn').style.display = 'none';
+            document.getElementById('section-classifier').style.display = 'none';
+            document.getElementById('section-quiz').style.display = 'none';
+            
+            // Reset tab styles
+            const tabs = ['learn', 'classifier', 'quiz'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab-' + t);
+                btn.className = "tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 flex items-center justify-center gap-2 whitespace-nowrap border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50";
+            });
+
+            // Show active section and style active tab
+            document.getElementById('section-' + tabId).style.display = 'block';
+            
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if (tabId === 'learn') {
+                activeBtn.className = "tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 flex items-center justify-center gap-2 whitespace-nowrap border-teal-600 text-teal-700 bg-teal-50/50";
+            } else if (tabId === 'classifier') {
+                activeBtn.className = "tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 flex items-center justify-center gap-2 whitespace-nowrap border-orange-500 text-orange-600 bg-orange-50/50";
+            } else if (tabId === 'quiz') {
+                activeBtn.className = "tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 flex items-center justify-center gap-2 whitespace-nowrap border-purple-600 text-purple-700 bg-purple-50/50";
+            }
+        }
+
+        /* --- CLASSIFIER LOGIC --- */
+        let classifierStep = 1;
+
+        const classifierQuestions = {
+            1: {
+                text: "Is there ANY sensory or motor function preserved in the lowest sacral segments (S4-S5)?",
+                hint: "Hint: Check for Light Touch, Pin Prick, Deep Anal Pressure (DAP), or Voluntary Anal Contraction (VAC) in S4-S5."
+            },
+            2: {
+                text: "Is there voluntary motor function preserved more than 3 levels below the motor level, OR is voluntary anal contraction (VAC) present?",
+                hint: ""
+            },
+            3: {
+                text: "Are AT LEAST HALF (≥50%) of the key muscles below the Neurological Level of Injury (NLI) graded 3 or higher?",
+                hint: "Hint: Grade 3 means the muscle can hold against gravity. Count all key muscles below the NLI."
+            }
+        };
+
+        const resultData = {
+            'A': "Complete Injury. No sensory or motor function in S4-S5.",
+            'B': "Sensory Incomplete. Sensory sparing in S4-S5, but no significant motor sparing.",
+            'C': "Motor Incomplete. Motor sparing present, but less than half of muscles below NLI are grade 3 or higher.",
+            'D': "Motor Incomplete. Motor sparing present, and at least half of muscles below NLI are grade 3 or higher."
+        };
+
+        function updateClassifierUI() {
+            document.getElementById('classifier-step-indicator').innerText = classifierStep;
+            document.getElementById('classifier-step-text').innerText = classifierStep;
+            document.getElementById('classifier-question').innerText = classifierQuestions[classifierStep].text;
+            
+            const hintElem = document.getElementById('classifier-hint');
+            if (classifierQuestions[classifierStep].hint) {
+                hintElem.innerText = classifierQuestions[classifierStep].hint;
+                hintElem.style.display = 'block';
+            } else {
+                hintElem.style.display = 'none';
+            }
+        }
+
+        function handleClassifierAnswer(answer) {
+            if (classifierStep === 1) {
+                if (answer === 'no') return showClassifierResult('A');
+                else { classifierStep = 2; updateClassifierUI(); }
+            } else if (classifierStep === 2) {
+                if (answer === 'no') return showClassifierResult('B');
+                else { classifierStep = 3; updateClassifierUI(); }
+            } else if (classifierStep === 3) {
+                if (answer === 'no') return showClassifierResult('C');
+                else return showClassifierResult('D');
+            }
+        }
+
+        function showClassifierResult(grade) {
+            document.getElementById('classifier-question-container').style.display = 'none';
+            document.getElementById('classifier-result-container').style.display = 'block';
+            document.getElementById('classifier-result-container').classList.add('zoom-in');
+            
+            document.getElementById('classifier-final-grade').innerText = grade;
+            document.getElementById('classifier-final-grade-text').innerText = grade;
+            document.getElementById('classifier-final-desc').innerText = resultData[grade];
+        }
+
+        function resetClassifier() {
+            classifierStep = 1;
+            document.getElementById('classifier-question-container').style.display = 'block';
+            document.getElementById('classifier-result-container').style.display = 'none';
+            document.getElementById('classifier-result-container').classList.remove('zoom-in');
+            updateClassifierUI();
+        }
+
+        /* --- QUIZ LOGIC --- */
+        const questions = [
+            {
+                scenario: "Patient presents with injury after a diving accident. Assessment reveals NO motor function and NO sensory function (including DAP) in S4-S5.",
+                options: ["AIS A", "AIS B", "AIS C", "AIS D"],
+                correct: 0,
+                explanation: "Without any motor or sensory sparing in the lowest sacral segments (S4-S5), the injury is classified as Complete (AIS A)."
+            },
+            {
+                scenario: "Patient has intact Light Touch and Pin Prick sensation in S4-S5. However, they have no voluntary motor function below the NLI.",
+                options: ["AIS A", "AIS B", "AIS C", "AIS D"],
+                correct: 1,
+                explanation: "Sensory function is preserved in S4-S5 (making it incomplete), but there is no motor preservation. This is Sensory Incomplete (AIS B)."
+            },
+            {
+                scenario: "Patient has voluntary anal contraction (VAC). Testing below the NLI shows 10 key muscles. Only 3 of these muscles have a grade of 3 or higher.",
+                options: ["AIS A", "AIS B", "AIS C", "AIS D"],
+                correct: 2,
+                explanation: "Motor function is incomplete (due to VAC). Because LESS than half of the key muscles below the NLI (3 out of 10 = 30%) are grade 3 or higher, it is AIS C."
+            },
+            {
+                scenario: "A patient's Right Motor level is C5, Left Motor level is C6. Right Sensory level is C6, Left Sensory level is C5. What is the single Neurological Level of Injury (NLI)?",
+                options: ["C5", "C6", "C4", "C7"],
+                correct: 0,
+                explanation: "The NLI is the MOST CEPHALAD (highest/most impaired) level where both sensory and motor are intact bilaterally. Because the Right Motor and Left Sensory fail at C6, the highest intact level across the board is C5."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let isAnswered = false;
+
+        function loadQuizQuestion() {
+            isAnswered = false;
+            document.getElementById('quiz-progress').innerText = `Scenario ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('quiz-scenario').innerText = `"${questions[currentQuestion].scenario}"`;
+            document.getElementById('quiz-explanation-container').style.display = 'none';
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = ''; // Clear previous options
+            
+            questions[currentQuestion].options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.id = `quiz-opt-${index}`;
+                btn.className = "p-4 rounded-xl border-2 text-left font-bold transition-all border-slate-200 hover:border-purple-400 hover:bg-purple-50 text-slate-700";
+                btn.onclick = () => handleQuizAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+            
+            const correctIndex = questions[currentQuestion].correct;
+            const explanationBox = document.getElementById('quiz-explanation-box');
+            const explanationTitle = document.getElementById('quiz-explanation-title');
+            
+            // Disable all buttons and apply styling
+            questions[currentQuestion].options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-purple-400', 'hover:bg-purple-50');
+                
+                if (idx === correctIndex) {
+                    btn.className = "p-4 rounded-xl border-2 text-left font-bold transition-all border-emerald-500 bg-emerald-50 text-emerald-700";
+                } else if (idx === selectedIndex && selectedIndex !== correctIndex) {
+                    btn.className = "p-4 rounded-xl border-2 text-left font-bold transition-all border-red-500 bg-red-50 text-red-700";
+                } else {
+                    btn.className = "p-4 rounded-xl border-2 text-left font-bold transition-all border-slate-100 bg-slate-50 text-slate-400 opacity-50";
+                }
+            });
+
+            if (selectedIndex === correctIndex) {
+                quizScore++;
+                document.getElementById('quiz-score-display').innerText = `Score: ${quizScore}`;
+                explanationBox.className = "p-4 rounded-xl border mb-6 bg-emerald-50 border-emerald-200";
+                explanationTitle.className = "font-bold mb-1 text-emerald-800";
+                explanationTitle.innerText = "Correct!";
+            } else {
+                explanationBox.className = "p-4 rounded-xl border mb-6 bg-red-50 border-red-200";
+                explanationTitle.className = "font-bold mb-1 text-red-800";
+                explanationTitle.innerText = "Incorrect.";
+            }
+
+            document.getElementById('quiz-explanation-text').innerText = questions[currentQuestion].explanation;
+            
+            const nextBtn = document.getElementById('quiz-next-btn');
+            if (currentQuestion < questions.length - 1) {
+                nextBtn.innerHTML = `Next Scenario <i class="fas fa-chevron-right"></i>`;
+            } else {
+                nextBtn.innerHTML = `See Results <i class="fas fa-chevron-right"></i>`;
+            }
+            
+            document.getElementById('quiz-explanation-container').style.display = 'block';
+            document.getElementById('quiz-explanation-container').classList.add('fade-in');
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-active-container').style.display = 'none';
+            document.getElementById('quiz-complete-container').style.display = 'block';
+            
+            document.getElementById('quiz-final-score').innerText = quizScore;
+            document.getElementById('quiz-total-questions').innerText = questions.length;
+            
+            const percentage = (quizScore / questions.length) * 100;
+            // Timeout to allow DOM to render before starting animation
+            setTimeout(() => {
+                document.getElementById('quiz-progress-bar').style.width = percentage + '%';
+            }, 100);
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            document.getElementById('quiz-score-display').innerText = `Score: 0`;
+            document.getElementById('quiz-progress-bar').style.width = '0%';
+            
+            document.getElementById('quiz-complete-container').style.display = 'none';
+            document.getElementById('quiz-active-container').style.display = 'block';
+            
+            loadQuizQuestion();
+        }
+
+        /* --- INITIALIZATION --- */
+        window.onload = function() {
+            switchTab('learn'); // Set default tab
+            updateClassifierUI(); // Initialize classifier text
+            loadQuizQuestion(); // Initialize quiz
+        };
+    </script>
+</body>
+</html>
